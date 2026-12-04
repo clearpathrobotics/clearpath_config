@@ -26,6 +26,7 @@
 # ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
 # POSSIBILITY OF SUCH DAMAGE.
 from clearpath_config.common.types.config import BaseConfig
+from clearpath_config.common.types.hostname import Hostname
 from clearpath_config.common.types.package_path import PackagePath
 from clearpath_config.common.types.platform import (
     IndexingProfile,
@@ -194,6 +195,8 @@ class BasePlatformConfig(BaseConfig):
     ENABLE_FOXGLOVE_BRIDGE = 'enable_foxglove_bridge'
     # Enable/disable Wireless Watcher
     ENABLE_WIRELESS_WATCHER = 'enable_wireless_watcher'
+    # Hostname of the computer that launches the platform (empty: every computer)
+    LAUNCH_HOSTNAME = 'launch_hostname'
 
     TEMPLATE = {
         PLATFORM: {
@@ -211,7 +214,8 @@ class BasePlatformConfig(BaseConfig):
             WIRELESS: WIRELESS,
             ENABLE_EKF: ENABLE_EKF,
             ENABLE_FOXGLOVE_BRIDGE: ENABLE_FOXGLOVE_BRIDGE,
-            ENABLE_WIRELESS_WATCHER: ENABLE_WIRELESS_WATCHER
+            ENABLE_WIRELESS_WATCHER: ENABLE_WIRELESS_WATCHER,
+            LAUNCH_HOSTNAME: LAUNCH_HOSTNAME,
         }
     }
 
@@ -234,6 +238,7 @@ class BasePlatformConfig(BaseConfig):
         ENABLE_EKF: True,
         ENABLE_FOXGLOVE_BRIDGE: True,
         ENABLE_WIRELESS_WATCHER: None,
+        LAUNCH_HOSTNAME: '',
     }
 
     def __init__(
@@ -251,6 +256,7 @@ class BasePlatformConfig(BaseConfig):
             enable_ekf: bool = DEFAULTS[ENABLE_EKF],
             enable_foxglove_bridge: bool = DEFAULTS[ENABLE_FOXGLOVE_BRIDGE],
             enable_wireless_watcher: bool = DEFAULTS[ENABLE_WIRELESS_WATCHER],
+            launch_hostname: str = DEFAULTS[LAUNCH_HOSTNAME],
             ) -> None:
         # Initialization
         self._config = {}
@@ -268,6 +274,7 @@ class BasePlatformConfig(BaseConfig):
         self._wireless = WirelessConfig(wireless)
         self.enable_ekf = enable_ekf
         self.enable_foxglove_bridge = enable_foxglove_bridge
+        self.launch_hostname = launch_hostname
 
         # Deprecated; this has moved to wireless.enable_wireless_watcher
         # only set it if the user has the legacy field
@@ -287,7 +294,8 @@ class BasePlatformConfig(BaseConfig):
             self.KEYS[self.WIRELESS]: BasePlatformConfig.wireless,
             self.KEYS[self.ENABLE_EKF]: BasePlatformConfig.enable_ekf,
             self.KEYS[self.ENABLE_FOXGLOVE_BRIDGE]: BasePlatformConfig.enable_foxglove_bridge,
-            self.KEYS[self.ENABLE_WIRELESS_WATCHER]: BasePlatformConfig.enable_wireless_watcher
+            self.KEYS[self.ENABLE_WIRELESS_WATCHER]: BasePlatformConfig.enable_wireless_watcher,
+            self.KEYS[self.LAUNCH_HOSTNAME]: BasePlatformConfig.launch_hostname,
         }
         super().__init__(setters, config, self.PLATFORM)
 
@@ -535,6 +543,18 @@ class BasePlatformConfig(BaseConfig):
     @enable_foxglove_bridge.setter
     def enable_foxglove_bridge(self, value: bool) -> None:
         self._enable_foxglove_bridge = value
+
+    @property
+    def launch_hostname(self) -> str:
+        self.set_config_param(
+            key=self.KEYS[self.LAUNCH_HOSTNAME],
+            value=self._launch_hostname
+        )
+        return self._launch_hostname
+
+    @launch_hostname.setter
+    def launch_hostname(self, value: str | None) -> None:
+        self._launch_hostname = Hostname.optional(value)
 
     @property
     def enable_wireless_watcher(self) -> bool:
