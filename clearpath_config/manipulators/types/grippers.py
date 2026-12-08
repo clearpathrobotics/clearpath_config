@@ -50,20 +50,89 @@ class Kinova2FLite(BaseGripper):
     MANIPULATOR_MODEL = "kinova_2f_lite"
     JOINT_COUNT = 1
 
+<<<<<<< HEAD
+=======
+    USE_MOCK_HARDWARE = 'use_mock_hardware'
+    USE_CONTROLLERS = 'use_controllers'
+    MOCK_SENSOR_COMMANDS = 'mock_sensor_commands'
+    SIM_IGNITION = 'sim_ignition'
+    SIM_GAZEBO = 'sim_gazebo'
+    SIM_ISAAC = 'sim_isaac'
+    ISAAC_JOINT_COMMANDS = 'isaac_joint_commands'
+    ISAAC_JOINT_STATES = 'isaac_joint_states'
+    URDF_PARAMETERS = {
+        USE_MOCK_HARDWARE: '',
+        USE_CONTROLLERS: '',
+        MOCK_SENSOR_COMMANDS: '',
+        SIM_IGNITION: '',
+        SIM_GAZEBO: '',
+        SIM_ISAAC: '',
+        ISAAC_JOINT_COMMANDS: '',
+        ISAAC_JOINT_STATES: '',
+    }
+
+>>>>>>> 5261085 (Feature: Mock Hardware (#265))
 
 class Robotiq2F85(BaseGripper):
     MANIPULATOR_MODEL = "robotiq_2f_85"
     JOINT_COUNT = 1
+<<<<<<< HEAD
     URDF_PARAMETERS = {
         'com_port': ''
+=======
+
+    USE_MOCK_HARDWARE = 'use_mock_hardware'
+    USE_CONTROLLERS = 'use_controllers'
+    MOCK_SENSOR_COMMANDS = 'mock_sensor_commands'
+    SIM_IGNITION = 'sim_ignition'
+    SIM_GAZEBO = 'sim_gazebo'
+    SIM_ISAAC = 'sim_isaac'
+    ISAAC_JOINT_COMMANDS = 'isaac_joint_commands'
+    ISAAC_JOINT_STATES = 'isaac_joint_states'
+    COM_PORT = 'com_port'
+    URDF_PARAMETERS = {
+        USE_MOCK_HARDWARE: '',
+        USE_CONTROLLERS: '',
+        MOCK_SENSOR_COMMANDS: '',
+        SIM_IGNITION: '',
+        SIM_GAZEBO: '',
+        SIM_ISAAC: '',
+        ISAAC_JOINT_COMMANDS: '',
+        ISAAC_JOINT_STATES: '',
+        COM_PORT: '',
+>>>>>>> 5261085 (Feature: Mock Hardware (#265))
     }
 
 
 class Robotiq2F140(BaseGripper):
     MANIPULATOR_MODEL = "robotiq_2f_140"
     JOINT_COUNT = 1
+<<<<<<< HEAD
     URDF_PARAMETERS = {
         'com_port': ''
+=======
+    USE_MOCK_HARDWARE = 'use_mock_hardware'
+    USE_CONTROLLERS = 'use_controllers'
+    MOCK_SENSOR_COMMANDS = 'mock_sensor_commands'
+    SIM_IGNITION = 'sim_ignition'
+    SIM_GAZEBO = 'sim_gazebo'
+    SIM_ISAAC = 'sim_isaac'
+    ISAAC_JOINT_COMMANDS = 'isaac_joint_commands'
+    ISAAC_JOINT_STATES = 'isaac_joint_states'
+    COM_PORT = 'com_port'
+    PADDING = 'padding'
+    URDF_PARAMETERS = {
+        USE_MOCK_HARDWARE: '',
+        USE_CONTROLLERS: '',
+        MOCK_SENSOR_COMMANDS: '',
+        SIM_IGNITION: '',
+        SIM_GAZEBO: '',
+        SIM_ISAAC: '',
+        ISAAC_JOINT_COMMANDS: '',
+        ISAAC_JOINT_STATES: '',
+        COM_PORT: '',
+        PADDING: '',
+>>>>>>> 5261085 (Feature: Mock Hardware (#265))
     }
 
 
