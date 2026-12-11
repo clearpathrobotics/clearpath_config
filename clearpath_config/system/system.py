@@ -53,6 +53,7 @@ class SystemConfig(BaseConfig):
     MIDDLEWARE = MiddlewareConfig.MIDDLEWARE
     WORKSPACES = 'workspaces'
     BASH = 'bash'
+    ENABLE_GENERATION = 'enable_generation'
 
     TEMPLATE = {
         SYSTEM: {
@@ -67,6 +68,7 @@ class SystemConfig(BaseConfig):
                 WORKSPACES: WORKSPACES
             },
             BASH: BASH,
+            ENABLE_GENERATION: ENABLE_GENERATION,
         }
     }
 
@@ -89,6 +91,7 @@ class SystemConfig(BaseConfig):
         WORKSPACES: [],
         # additional bash environment
         BASH: BashConfig.DEFAULTS,
+        ENABLE_GENERATION: True,
     }
 
     def __init__(
@@ -102,6 +105,7 @@ class SystemConfig(BaseConfig):
             middleware: dict | MiddlewareConfig = DEFAULTS[MIDDLEWARE],
             workspaces: list = DEFAULTS[WORKSPACES],
             bash: dict | BashConfig = DEFAULTS[BASH],
+            enable_generation: bool = DEFAULTS[ENABLE_GENERATION],
             ) -> None:
         # Initialization
         self._config = {}
@@ -113,6 +117,7 @@ class SystemConfig(BaseConfig):
         self.middleware = middleware
         self.workspaces = workspaces
         self.bash = bash
+        self.enable_generation = enable_generation
         # Setter Template
         setters = {
             self.KEYS[self.HOSTS]: SystemConfig.hosts,
@@ -123,6 +128,7 @@ class SystemConfig(BaseConfig):
             self.KEYS[self.MIDDLEWARE]: SystemConfig.middleware,
             self.KEYS[self.WORKSPACES]: SystemConfig.workspaces,
             self.KEYS[self.BASH]: SystemConfig.bash,
+            self.KEYS[self.ENABLE_GENERATION]: SystemConfig.enable_generation,
         }
         # Set from Config
         super().__init__(setters, config, self.SYSTEM)
@@ -141,6 +147,17 @@ class SystemConfig(BaseConfig):
             # Update defaults
             self.DEFAULTS[self.HOSTS] = hosts
             self.DEFAULTS[self.NAMESPACE] = namespace
+
+    @property
+    def enable_generation(self) -> bool:
+        self.set_config_param(key=self.KEYS[self.ENABLE_GENERATION], value=self._enable_generation)
+        return self._enable_generation
+
+    @enable_generation.setter
+    def enable_generation(self, value: bool) -> None:
+        if not isinstance(value, bool):
+            raise TypeError(f'enable_generation must be of type "bool", got {value!r}')
+        self._enable_generation = value
 
     @property
     def hosts(self) -> HostListConfig:

@@ -48,6 +48,15 @@ Shared plumbing (base classes, YAML read/write, type helpers) lives under
 `common/utils/yaml.py` rather than calling PyYAML directly, so ordering and formatting stay
 consistent with the generators.
 
+Generators can read `config.system.enable_generation` from a `ClearpathConfig` instance.
+The optional `system.enable_generation` key takes a YAML boolean and defaults to `true`.
+To request that generators leave existing files untouched:
+
+```yaml
+system:
+  enable_generation: false
+```
+
 ## Documentation
 
 - [Robot YAML overview](https://docs.clearpathrobotics.com/docs/ros/config/yaml/overview) — the user-facing reference for `robot.yaml`.
