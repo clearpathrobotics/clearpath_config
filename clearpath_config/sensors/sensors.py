@@ -29,6 +29,7 @@ from typing import List
 
 from clearpath_config.common.types.accessory import Accessory
 from clearpath_config.common.types.config import BaseConfig
+from clearpath_config.common.types.hostname import Hostname
 from clearpath_config.common.types.list import OrderedListConfig
 from clearpath_config.common.types.platform import Platform
 from clearpath_config.common.utils.dictionary import flip_dict
@@ -304,6 +305,8 @@ class SensorConfig(BaseConfig):
     LIDAR3D = BaseLidar3D.SENSOR_TYPE
     INS = BaseINS.SENSOR_TYPE
     PTU = BasePTU.SENSOR_TYPE
+    # Hostname of the computer that launches the sensors (empty: every computer)
+    LAUNCH_HOSTNAME = 'launch_hostname'
 
     TEMPLATE = {
         SENSORS: {
@@ -315,6 +318,7 @@ class SensorConfig(BaseConfig):
             LIDAR3D: LIDAR3D,
             INS: INS,
             PTU: PTU,
+            LAUNCH_HOSTNAME: LAUNCH_HOSTNAME,
         }
     }
 
@@ -329,6 +333,7 @@ class SensorConfig(BaseConfig):
         LIDAR3D: [],
         INS: [],
         PTU: [],
+        LAUNCH_HOSTNAME: '',
     }
 
     def __init__(
@@ -342,6 +347,7 @@ class SensorConfig(BaseConfig):
             lidar3d: List[BaseLidar3D] = DEFAULTS[LIDAR3D],
             ins: List[BaseINS] = DEFAULTS[INS],
             ptu: List[BasePTU] = DEFAULTS[PTU],
+            launch_hostname: str = DEFAULTS[LAUNCH_HOSTNAME],
             ) -> None:
         # List Initialization
         self._camera = SensorListConfig()
@@ -361,6 +367,7 @@ class SensorConfig(BaseConfig):
         self.lidar3d = lidar3d
         self.ins = ins
         self.ptu = ptu
+        self.launch_hostname = launch_hostname
         # Template
         template = {
             self.KEYS[self.CAMERA]: SensorConfig.camera,
@@ -371,13 +378,14 @@ class SensorConfig(BaseConfig):
             self.KEYS[self.LIDAR3D]: SensorConfig.lidar3d,
             self.KEYS[self.INS]: SensorConfig.ins,
             self.KEYS[self.PTU]: SensorConfig.ptu,
+            self.KEYS[self.LAUNCH_HOSTNAME]: SensorConfig.launch_hostname,
         }
         super().__init__(template, config, self.SENSORS)
 
     def update(self, serial_number=False) -> None:
         if serial_number:
             platform = self.get_platform_model()
-            index = Platform.INDEX[platform]
+            index = Platform.get(platform).INDEXING
             self._camera.set_index_offset(index.camera)
             self._gps.set_index_offset(index.gps)
             self._imu.set_index_offset(index.imu)
@@ -577,6 +585,18 @@ class SensorConfig(BaseConfig):
             sensor.from_dict(d)
             sensor_list.append(sensor)
         self._ptu.set_all(sensor_list)
+
+    @property
+    def launch_hostname(self) -> str:
+        self.set_config_param(
+            key=self.KEYS[self.LAUNCH_HOSTNAME],
+            value=self._launch_hostname
+        )
+        return self._launch_hostname
+
+    @launch_hostname.setter
+    def launch_hostname(self, value: str | None) -> None:
+        self._launch_hostname = Hostname.optional(value)
 
     # Get All Sensors
     def get_all_sensors(self) -> List[BaseSensor]:
