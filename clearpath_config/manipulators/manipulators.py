@@ -28,6 +28,7 @@
 from typing import List
 
 from clearpath_config.common.types.config import BaseConfig
+from clearpath_config.common.types.hostname import Hostname
 from clearpath_config.common.types.list import OrderedListConfig
 from clearpath_config.common.utils.dictionary import flip_dict
 from clearpath_config.manipulators.types.arms import (
@@ -135,12 +136,15 @@ class ManipulatorConfig(BaseConfig):
     ARMS = 'arms'
     LIFTS = 'lifts'
     CONTROL_DELAY = 'control_delay'
+    # Hostname of the computer that launches the manipulators (empty: every computer)
+    LAUNCH_HOSTNAME = 'launch_hostname'
     TEMPLATE = {
         MANIPULATORS: {
             MOVEIT: MOVEIT,
             ARMS: ARMS,
             LIFTS: LIFTS,
             CONTROL_DELAY: CONTROL_DELAY,
+            LAUNCH_HOSTNAME: LAUNCH_HOSTNAME,
         }
     }
 
@@ -151,6 +155,7 @@ class ManipulatorConfig(BaseConfig):
         ARMS: [],
         LIFTS: [],
         CONTROL_DELAY: 1.0,
+        LAUNCH_HOSTNAME: '',
     }
 
     def __init__(
@@ -161,11 +166,13 @@ class ManipulatorConfig(BaseConfig):
         self._arms = ManipulatorListConfig()
         self._lifts = ManipulatorListConfig()
         self._control_delay = self.DEFAULTS[self.CONTROL_DELAY]
+        self._launch_hostname = self.DEFAULTS[self.LAUNCH_HOSTNAME]
         template = {
             self.KEYS[self.MOVEIT]: ManipulatorConfig.moveit,
             self.KEYS[self.ARMS]: ManipulatorConfig.arms,
             self.KEYS[self.LIFTS]: ManipulatorConfig.lifts,
             self.KEYS[self.CONTROL_DELAY]: ManipulatorConfig.control_delay,
+            self.KEYS[self.LAUNCH_HOSTNAME]: ManipulatorConfig.launch_hostname,
         }
         super().__init__(template, config, self.MANIPULATORS)
 
@@ -249,6 +256,18 @@ class ManipulatorConfig(BaseConfig):
                 f'Manipulators control_delay must be greater than or equal to 0.0. Got {value}'
             )
         self._control_delay = value
+
+    @property
+    def launch_hostname(self) -> str:
+        self.set_config_param(
+            key=self.KEYS[self.LAUNCH_HOSTNAME],
+            value=self._launch_hostname
+        )
+        return self._launch_hostname
+
+    @launch_hostname.setter
+    def launch_hostname(self, value: str | None) -> None:
+        self._launch_hostname = Hostname.optional(value)
 
     def get_all_manipulators(self) -> List[BaseManipulator]:
         manipulators = []
