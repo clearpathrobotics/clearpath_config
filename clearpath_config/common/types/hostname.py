@@ -63,6 +63,14 @@ class Hostname:
         return all(allowed.match(x) for x in hostname.split('.'))
 
     @staticmethod
+    def optional(hostname: str | None) -> str:
+        """Return '' if hostname is None or blank, otherwise validate and return it."""
+        if hostname is None or hostname == '':
+            return ''
+        Hostname.assert_valid(hostname)
+        return hostname
+
+    @staticmethod
     def assert_valid(hostname: str):
         if not isinstance(hostname, str):
             raise TypeError(f'Hostname {hostname} most be of type "str"')
